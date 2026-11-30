@@ -42,6 +42,6 @@ jobs:
       - name: Build and push Docker image
         run: |
           IMAGE=ghcr.io/tybsecure/ironledger
-          docker build -t "$IMAGE:latest" -t "$IMAGE:${{ github.sha }}" .
+          docker build --provenance=false -t "$IMAGE:latest" -t "$IMAGE:${{ github.sha }}" .
           docker push "$IMAGE:latest"
           docker push "$IMAGE:${{ github.sha }}"
